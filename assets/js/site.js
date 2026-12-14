@@ -81,22 +81,4 @@
       if (!frame) frame = window.requestAnimationFrame(step);
     }, { passive: true });
   }
-
-  // Copy the email address.
-  document.querySelectorAll('.copy').forEach(function (button) {
-    if (!navigator.clipboard) { button.hidden = true; return; }
-    var label = button.textContent;
-    button.addEventListener('click', function () {
-      navigator.clipboard.writeText(button.dataset.copy).then(function () {
-        button.textContent = 'Copied';
-        button.classList.add('done');
-        window.setTimeout(function () {
-          button.textContent = label;
-          button.classList.remove('done');
-        }, 1800);
-      }, function () {
-        button.textContent = 'Copy failed. Select the address instead.';
-      });
-    });
-  });
 })();
